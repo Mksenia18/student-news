@@ -1,0 +1,14 @@
+# Rebuilt inside the image. A host target/ would only bloat the context.
+target/
+
+# Pictures from a local run (UPLOAD_DIR=./data/avatars). Not part of the build.
+data/
+
+# Editor files and logs are not inputs to Maven.
+.idea/
+.vscode/
+*.iml
+*.log
+logs/
+
+.git

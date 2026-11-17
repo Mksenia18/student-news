@@ -2,7 +2,8 @@ name: E2E (Playwright)
 
 on:
   push:
-    branches: [main, master]
+    # Same reason as ci.yml: this homework is pushed on its own branch.
+    branches: [main, master, homework-12-avatar-service]
   pull_request:
     branches: [main, master]
 

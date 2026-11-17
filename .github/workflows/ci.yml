@@ -6,7 +6,9 @@ name: CI
 # longer still and lives in its own workflow.
 on:
   push:
-    branches: [main, master]
+    # homework-12-avatar-service is included so this branch gets a CI run.
+    # The rest of the workflow is unchanged.
+    branches: [main, master, homework-12-avatar-service]
   pull_request:
     branches: [main, master]
 

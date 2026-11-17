@@ -52,5 +52,32 @@ services:
       # The UI stays at http://localhost:5173; nginx inside listens on 8080.
       - "5173:8080"
 
+  avatar-service:
+    build:
+      context: ./avatar-service
+    container_name: student-news-avatar
+    environment:
+      # Same three settings the service reads. The values match its defaults;
+      # they are set here so the container does not depend on those defaults.
+      PORT: "8090"
+      UPLOAD_DIR: /data/avatars
+      MAX_BYTES: "2097152"
+    ports:
+      # The news page runs in the browser, so it calls the published host port.
+      # The name avatar-service resolves only on the Compose network.
+      - "8090:8090"
+    volumes:
+      # Survives `docker compose down`. `down -v` deletes it with the volume.
+      - avatar_data:/data/avatars
+    healthcheck:
+      # eclipse-temurin alpine has BusyBox wget and no curl. wget exits
+      # non-zero when /health is not a successful response.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 40s
+
 volumes:
   postgres_data:
+  avatar_data:
